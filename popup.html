@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image Branding-Brandsnap</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <div class="header-content">
+        <div class="header-icon">🎨</div>
+        <div class="header-text">
+          <h1>Brandsnap</h1>
+          <p>Professional Branding Tool</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="content">
+      <!-- Branding Configuration Card -->
+      <div class="card">
+        <div class="card-header">
+          <h2>Branding Configuration</h2>
+          <span class="card-badge">Setup</span>
+        </div>
+
+        <div class="card-body">
+          <!-- Logo Upload Section -->
+          <div class="upload-section">
+            <label class="upload-label">
+              <span class="label-icon">🖼️</span>
+              <span class="label-text">Company Logo</span>
+            </label>
+            <div class="upload-area" id="logoUploadArea">
+              <input type="file" id="logoUpload" accept="image/png,image/jpeg,image/jpg" class="file-input">
+              <div class="upload-placeholder">
+                <div class="upload-icon">📁</div>
+                <div class="upload-text">Click to upload logo</div>
+                <div class="upload-hint">PNG, JPG supported</div>
+              </div>
+            </div>
+            <div id="logoPreview" class="preview-wrapper">
+              <!-- Preview will be inserted here -->
+            </div>
+          </div>
+
+          <!-- Settings Grid -->
+          <div class="settings-grid">
+            <div class="setting-item">
+              <label for="logoPosition" class="setting-label">
+                <span class="setting-icon">📍</span>
+                Position
+              </label>
+              <select id="logoPosition" class="setting-control">
+                <option value="top-left">Top Left</option>
+                <option value="top-right">Top Right</option>
+                <option value="center" selected>Center</option>
+                <option value="bottom-left">Bottom Left</option>
+                <option value="bottom-right">Bottom Right</option>
+              </select>
+            </div>
+
+            <div class="setting-item">
+              <label for="logoSize" class="setting-label">
+                <span class="setting-icon">📏</span>
+                Size
+                <span class="setting-value" id="logoSizeValue">20%</span>
+              </label>
+              <input type="range" id="logoSize" min="5" max="50" value="20" step="1" class="slider">
+            </div>
+
+            <div class="setting-item">
+              <label for="opacity" class="setting-label">
+                <span class="setting-icon">💧</span>
+                Opacity
+                <span class="setting-value" id="opacityValue">100%</span>
+              </label>
+              <input type="range" id="opacity" min="0" max="100" value="100" step="1" class="slider">
+            </div>
+          </div>
+
+          <!-- Template Upload Section -->
+          <div class="upload-section">
+            <label class="upload-label">
+              <span class="label-icon">🎨</span>
+              <span class="label-text">Company Template <span class="optional">(Complete Design)</span></span>
+            </label>
+            <div class="upload-area" id="templateUploadArea">
+              <input type="file" id="templateUpload" accept="image/png,image/jpeg,image/jpg" class="file-input">
+              <div class="upload-placeholder">
+                <div class="upload-icon">📁</div>
+                <div class="upload-text">Click to upload template</div>
+                <div class="upload-hint">Complete design with border, footer, etc.</div>
+              </div>
+            </div>
+            <div id="templatePreview" class="preview-wrapper">
+              <!-- Preview will be inserted here -->
+            </div>
+          </div>
+
+          <!-- Border Settings -->
+          <div class="settings-section">
+            <h3 class="section-title">🖼️ Border Settings</h3>
+            <div class="settings-grid">
+              <div class="setting-item">
+                <label for="borderWidth" class="setting-label">
+                  <span class="setting-icon">📐</span>
+                  Border Width
+                  <span class="setting-value" id="borderWidthValue">0px</span>
+                </label>
+                <input type="range" id="borderWidth" min="0" max="20" value="0" step="1" class="slider">
+              </div>
+              <div class="setting-item">
+                <label for="borderColor" class="setting-label">
+                  <span class="setting-icon">🎨</span>
+                  Border Color
+                </label>
+                <input type="color" id="borderColor" value="#000000" class="color-input">
+              </div>
+            </div>
+          </div>
+
+          <!-- Footer/Text Overlay Settings -->
+          <div class="settings-section">
+            <h3 class="section-title">📝 Footer/Text Overlay</h3>
+            <div class="settings-grid">
+              <div class="setting-item full-width">
+                <label for="footerText" class="setting-label">
+                  <span class="setting-icon">✍️</span>
+                  Footer Text
+                </label>
+                <input type="text" id="footerText" placeholder="e.g., © 2024 Company Name" class="text-input">
+              </div>
+              <div class="setting-item">
+                <label for="footerPosition" class="setting-label">
+                  <span class="setting-icon">📍</span>
+                  Position
+                </label>
+                <select id="footerPosition" class="setting-control">
+                  <option value="bottom-center" selected>Bottom Center</option>
+                  <option value="bottom-left">Bottom Left</option>
+                  <option value="bottom-right">Bottom Right</option>
+                  <option value="top-center">Top Center</option>
+                  <option value="top-left">Top Left</option>
+                  <option value="top-right">Top Right</option>
+                </select>
+              </div>
+              <div class="setting-item">
+                <label for="footerFontSize" class="setting-label">
+                  <span class="setting-icon">🔤</span>
+                  Font Size
+                  <span class="setting-value" id="footerFontSizeValue">16px</span>
+                </label>
+                <input type="range" id="footerFontSize" min="10" max="40" value="16" step="1" class="slider">
+              </div>
+              <div class="setting-item">
+                <label for="footerColor" class="setting-label">
+                  <span class="setting-icon">🎨</span>
+                  Text Color
+                </label>
+                <input type="color" id="footerColor" value="#ffffff" class="color-input">
+              </div>
+            </div>
+          </div>
+
+          <!-- Toggle Switches -->
+          <div class="toggle-group">
+            <label class="toggle-item">
+              <input type="checkbox" id="enableLogo" checked>
+              <span class="toggle-slider"></span>
+              <span class="toggle-label">Enable Logo Watermark</span>
+            </label>
+            <label class="toggle-item">
+              <input type="checkbox" id="enableTemplate">
+              <span class="toggle-slider"></span>
+              <span class="toggle-label">Enable Template</span>
+            </label>
+            <label class="toggle-item">
+              <input type="checkbox" id="enableBorder">
+              <span class="toggle-slider"></span>
+              <span class="toggle-label">Enable Border</span>
+            </label>
+            <label class="toggle-item">
+              <input type="checkbox" id="enableFooter">
+              <span class="toggle-slider"></span>
+              <span class="toggle-label">Enable Footer Text</span>
+            </label>
+          </div>
+
+          <!-- Save Button -->
+          <button id="saveBranding" class="btn btn-save">
+            <span class="btn-icon">💾</span>
+            <span>Save Configuration</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Presets Card -->
+      <div class="card">
+        <div class="card-header">
+          <h2>Quick Presets</h2>
+          <span class="card-badge">Fast</span>
+        </div>
+        <div class="card-body">
+          <div class="presets-grid">
+            <button class="preset-btn" data-preset="social">
+              <span class="preset-icon">📱</span>
+              <span class="preset-label">Social Media</span>
+            </button>
+            <button class="preset-btn" data-preset="print">
+              <span class="preset-icon">🖨️</span>
+              <span class="preset-label">Print</span>
+            </button>
+            <button class="preset-btn" data-preset="web">
+              <span class="preset-icon">🌐</span>
+              <span class="preset-label">Web</span>
+            </button>
+            <button class="preset-btn" data-preset="watermark">
+              <span class="preset-icon">💧</span>
+              <span class="preset-label">Watermark</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Export Settings Card -->
+      <div class="card">
+        <div class="card-header">
+          <h2>Export Settings</h2>
+          <span class="card-badge">Quality</span>
+        </div>
+        <div class="card-body">
+          <div class="settings-grid">
+            <div class="setting-item">
+              <label for="exportFormat" class="setting-label">
+                <span class="setting-icon">📄</span>
+                Format
+              </label>
+              <select id="exportFormat" class="setting-control">
+                <option value="png" selected>PNG (Best Quality)</option>
+                <option value="jpg">JPG (Smaller Size)</option>
+              </select>
+            </div>
+            <div class="setting-item" id="qualitySetting">
+              <label for="jpgQuality" class="setting-label">
+                <span class="setting-icon">⭐</span>
+                JPG Quality
+                <span class="setting-value" id="jpgQualityValue">90%</span>
+              </label>
+              <input type="range" id="jpgQuality" min="50" max="100" value="90" step="5" class="slider">
+            </div>
+            <div class="setting-item">
+              <label for="resizeImage" class="setting-label">
+                <span class="setting-icon">📐</span>
+                Resize Output
+              </label>
+              <select id="resizeImage" class="setting-control">
+                <option value="none" selected>Keep Original Size</option>
+                <option value="1920">1920px (Full HD)</option>
+                <option value="1280">1280px (HD)</option>
+                <option value="800">800px (Web)</option>
+                <option value="custom">Custom Size</option>
+              </select>
+            </div>
+            <div class="setting-item" id="customSizeSettings" style="display: none;">
+              <label for="customWidth" class="setting-label">
+                <span class="setting-icon">↔️</span>
+                Width (px)
+              </label>
+              <input type="number" id="customWidth" min="100" max="5000" value="1920" class="text-input" placeholder="Width">
+              <label for="customHeight" class="setting-label" style="margin-top: 10px;">
+                <span class="setting-icon">↕️</span>
+                Height (px)
+              </label>
+              <input type="number" id="customHeight" min="100" max="5000" value="1080" class="text-input" placeholder="Height">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Manual Upload Card -->
+      <div class="card">
+        <div class="card-header">
+          <h2>Process Image</h2>
+          <span class="card-badge badge-success">Ready</span>
+        </div>
+
+        <div class="card-body">
+          <div class="upload-section">
+            <label class="upload-label">
+              <span class="label-icon">📸</span>
+              <span class="label-text">Upload Image</span>
+            </label>
+            <div class="upload-area" id="imageUploadArea">
+              <input type="file" id="imageUpload" accept="image/png,image/jpeg,image/jpg" class="file-input" multiple>
+              <div class="upload-placeholder">
+                <div class="upload-icon">📤</div>
+                <div class="upload-text">Click to select image(s)</div>
+                <div class="upload-hint">PNG, JPG supported • Multiple files allowed</div>
+              </div>
+            </div>
+            <div id="manualPreview" class="preview-wrapper">
+              <!-- Preview will be inserted here -->
+            </div>
+          </div>
+
+          <div class="action-buttons">
+            <button id="previewImage" class="btn btn-preview" disabled>
+              <span class="btn-icon">👁️</span>
+              <span>Preview</span>
+            </button>
+            <button id="processManual" class="btn btn-process" disabled>
+              <span class="btn-icon">🚀</span>
+              <span>Apply & Download</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Status Messages -->
+    <div id="status" class="status"></div>
+
+    <!-- Loading Overlay -->
+    <div id="loading" class="loading hidden">
+      <div class="loading-content">
+        <div class="spinner"></div>
+        <p>Processing image...</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
